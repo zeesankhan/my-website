@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeesan Khan - Tech Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.4/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            /* Light Theme Variables */
+            --primary-light: #27ae60;
+            --secondary-light: #e74c3c;
+            --accent-light: #f39c12;
+            --dark-light: #f8f9fa;
+            --light-light: #ffffff;
+            --text-light: #333333;
+            --card-bg-light: rgba(255, 255, 255, 0.9);
+            --glass-light: rgba(255, 255, 255, 0.7);
+            --glow-light: 0 0 15px rgba(231, 76, 60, 0.3);
+            
+            /* Dark Theme Variables */
+            --primary-dark: #2ecc71;
+            --secondary-dark: #e74c3c;
+            --accent-dark: #f1c40f;
+            --dark-dark: #121212;
+            --light-dark: #1e1e1e;
+            --text-dark: #f0f0f0;
+            --card-bg-dark: rgba(30, 30, 30, 0.9);
+            --glass-dark: rgba(30, 30, 30, 0.7);
+            --glow-dark: 0 0 15px rgba(46, 204, 113, 0.5);
+            
+            /* Default to dark theme */
+            --primary: var(--primary-dark);
+            --secondary: var(--secondary-dark);
+            --accent: var(--accent-dark);
+            --dark: var(--dark-dark);
+            --light: var(--light-dark);
+            --text: var(--text-dark);
+            --card-bg: var(--card-bg-dark);
+            --glass: var(--glass-dark);
+            --glow: var(--glow-dark);
+        }
+        
+        .light-theme {
+            --primary: var(--primary-light);
+            --secondary: var(--secondary-light);
+            --accent: var(--accent-light);
+            --dark: var(--dark-light);
+            --light: var(--light-light);
+            --text: var(--text-light);
+            --card-bg: var(--card-bg-light);
+            --glass: var(--glass-light);
+            --glow: var(--glow-light);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.5s ease, color 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: var(--glass);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--glow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Theme Toggle */
+        .theme-toggle {
+            background: var(--card-bg);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(30deg) scale(1.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+        }
+        
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .hero h1 span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: var(--text);
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+        
+        .btn:hover::before {
+            opacity: 1;
+        }
+        
+        .hero-3d {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            height: 80%;
+            perspective: 1000px;
+        }
+        
+        #hero-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+        
+        /* Journey Timeline */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            margin-bottom: 80px;
+            position: relative;
+            width: 100%;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            left: 0;
+            text-align: right;
+            padding-right: 70px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            left: 50%;
+            padding-left: 70px;
+        }
+        
+        .timeline-content {
+            position: relative;
+            width: 45%;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-10px);
+        }
+        
+        .timeline-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .timeline-content .date {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-content p {
+            margin-bottom: 15px;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border-radius: 50%;
+            top: 30px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -60px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -60px;
+        }
+        
+        /* Tech Passions */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .tech-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            cursor: pointer;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: -1;
+        }
+        
+        .tech-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .tech-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Contact */
+        .contact-section {
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            color: var(--primary);
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Theme Visualization */
+        .theme-visual {
+            position: absolute;
+            top: 50%;
+            right: 50px;
+            transform: translateY(-50%);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0.1;
+            filter: blur(50px);
+            z-index: -1;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: var(--card-bg);
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 800px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(231, 76, 60, 0.2);
+        }
+        
+        .close-modal:hover {
+            background: var(--secondary);
+            transform: rotate(90deg);
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .journey-story {
+            background: rgba(20, 25, 45, 0.6);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .journey-story h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .journey-story .date {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Email */
+        .email-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .email-link:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero-3d {
+                width: 45%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                text-align: center;
+                padding-top: 100px;
+            }
+            
+            .hero-content {
+                margin: 0 auto;
+            }
+            
+            .hero-3d {
+                position: relative;
+                width: 80%;
+                height: 300px;
+                margin: 40px auto 0;
+                right: auto;
+                top: auto;
+                transform: none;
+            }
+            
+            .theme-visual {
+                display: none;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                left: 70px;
+                width: calc(100% - 90px);
+                text-align: left;
+                padding: 30px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -60px;
+            }
+            
+            .modal-content {
+                width: 90%;
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Theme Visualization -->
+    <div class="theme-visual"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Zeesan Khan</div>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#journey">Journey</a>
+                <a href="#tech">Tech Passions</a>
+                <a href="#contact">Contact</a>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>The <span>Tech Journey</span> of <span>Zeesan Khan</span></h1>
+            <p>From curious coder to innovative tech enthusiast, exploring the digital frontier one line at a time.</p>
+            <a href="#journey" class="btn">Explore My Journey</a>
+        </div>
+        <div class="hero-3d">
+            <canvas id="hero-canvas"></canvas>
+        </div>
+    </section>
+    
+    <!-- Life Journey Section -->
+    <section id="journey">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Life Journey</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="date">10 Dec 2007</div>
+                        <h3>The Beginning</h3>
+                        <p>Born with curiosity and a passion for understanding how things work. Even as a child, I was fascinated by gadgets and technology.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="date">2015</div>
+                        <h3>First Laptop in Saudi Arabia</h3>
+                        <p>Got my first laptop while living in Saudi Arabia with my father. This sparked my initial interest in technology and digital exploration.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="date">2021</div>
+                        <h3>Tech Passion Ignites</h3>
+                        <p>Became deeply passionate about technology. This was the year my coding journey truly began, exploring various programming languages.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="date">2022</div>
+                        <h3>Tech Community Launch</h3>
+                        <p>Started my own tech community with my brother. We began sharing knowledge, collaborating on projects, and building a network of tech enthusiasts.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="date">2025</div>
+                        <h3>Innovation Era</h3>
+                        <p>Entered my innovation phase, creating advanced projects in AI, machine learning, and 3D web development. This is where technology meets creativity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tech Passions Section -->
+    <section id="tech">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Tech Passions</h2>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-card" data-modal="web-dev">
+                    <div class="tech-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Click to explore my journey in web development</p>
+                </div>
+                
+                <div class="tech-card" data-modal="ai">
+                    <div class="tech-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Click to explore my journey in AI</p>
+                </div>
+                
+                <div class="tech-card" data-modal="mobile">
+                    <div class="tech-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Development</h3>
+                    <p>Click to explore my journey in mobile development</p>
+                </div>
+                
+                <div class="tech-card" data-modal="webgl">
+                    <div class="tech-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>3D & WebGL</h3>
+                    <p>Click to explore my journey in 3D development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+            </div>
+            
+            <p>Want to discuss tech, innovation, or potential collaborations? I'd love to connect!</p>
+            
+            <div class="social-links">
+                <a href="https://www.instagram.com/unexploredzeesan?igsh=NW92cTljZXNrdWNs" class="social-icon" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/share/1AkZZXhGws/?mibextid=qi2Omg" class="social-icon" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://github.com/" class="social-icon" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/zeesan-khan-316b772a4?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-icon" target="_blank">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+            
+            <a href="mailto:kzeesan12@gmail.com" class="email-link">
+                kzeesan12@gmail.com
+            </a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Zeesan Khan | Designed with ❤️ and Technology</p>
+            <p>Made with passion for innovation</p>
+        </div>
+    </footer>
+    
+    <!-- Modals for Tech Passions -->
+    <div class="modal" id="web-dev-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>My Web Development Journey</h2>
+            </div>
+            <div class="journey-story">
+                <div class="date">2021 - The Beginning</div>
+                <h3>First Steps into Web Development</h3>
+                <p>My journey began with HTML and CSS. I remember creating my first website - a simple page about my favorite video games. It was basic, but the excitement of seeing my code come to life in a browser was unforgettable.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2022 - Deepening Knowledge</div>
+                <h3>JavaScript Mastery</h3>
+                <p>I spent countless nights learning JavaScript, building interactive features and understanding the core concepts. My breakthrough project was a weather app that used API calls to display real-time data.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2023 - Frameworks & Libraries</div>
+                <h3>Discovering React</h3>
+                <p>I dove into modern frameworks, starting with React. I built an e-commerce platform with shopping cart functionality that impressed my tech community members and sparked my interest in full-stack development.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2024 - Full Stack Expertise</div>
+                <h3>Building Complex Applications</h3>
+                <p>I expanded into backend development with Node.js and Express, creating a complete social platform for developers. This project taught me about databases, authentication, and deployment.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2025 - Innovation Phase</div>
+                <h3>Cutting-edge Web Experiences</h3>
+                <p>Today, I'm creating immersive web experiences with WebGL and Three.js, combining my love for design and technology to build websites that push boundaries and create memorable user experiences.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="ai-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>My AI Journey</h2>
+            </div>
+            <div class="journey-story">
+                <div class="date">2022 - First Encounter</div>
+                <h3>The Fascination Begins</h3>
+                <p>I was mesmerized by the capabilities of AI when I first encountered a neural network demo. The idea that machines could learn fascinated me, and I started exploring Python as my gateway to AI.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2023 - Learning Fundamentals</div>
+                <h3>Mathematics of Machine Learning</h3>
+                <p>I dedicated months to understanding the mathematical foundations - linear algebra, calculus, and statistics. This solid foundation allowed me to grasp machine learning algorithms at a deeper level.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2024 - First AI Project</div>
+                <h3>Image Recognition System</h3>
+                <p>I built my first practical AI application - an image classifier that could distinguish between different types of tech gadgets. The project taught me about TensorFlow and the importance of quality training data.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2025 - Advanced Applications</div>
+                <h3>Natural Language Processing</h3>
+                <p>Currently, I'm developing a language translation tool that uses transformer models to provide real-time translations with contextual understanding, showcasing how AI can break language barriers.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="mobile-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>My Mobile Development Journey</h2>
+            </div>
+            <div class="journey-story">
+                <div class="date">2021 - First App</div>
+                <h3>Hello World to Real Apps</h3>
+                <p>My journey began with a simple calculator app on Android. The process of designing the UI and implementing the logic taught me the fundamentals of mobile development.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2022 - Cross-Platform Exploration</div>
+                <h3>Discovering Flutter</h3>
+                <p>I explored cross-platform development with Flutter and built a fitness tracker app that synced data across devices. This experience taught me about state management and responsive design.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2023 - Real-world Application</div>
+                <h3>Community App Development</h3>
+                <p>I created a mobile app for our tech community that allowed members to share resources, join events, and collaborate on projects. This was my first app deployed to app stores.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2024 - Advanced Features</div>
+                <h3>Integrating AI</h3>
+                <p>I combined mobile development with AI to create an app that could identify plants through the camera. This project taught me about integrating machine learning models into mobile applications.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2025 - Innovation Phase</div>
+                <h3>AR Experiences</h3>
+                <p>Today, I'm building augmented reality applications that blend the physical and digital worlds, creating immersive experiences that push the boundaries of what mobile devices can do.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="webgl-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>My 3D & WebGL Journey</h2>
+            </div>
+            <div class="journey-story">
+                <div class="date">2023 - First Steps</div>
+                <h3>Discovering Three.js</h3>
+                <p>I was amazed when I first saw 3D graphics running in a browser. I started learning Three.js and created my first rotating cube - a simple start that opened a world of possibilities.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2024 - Interactive Experiences</div>
+                <h3>Building 3D Environments</h3>
+                <p>I created an interactive 3D solar system model that allowed users to navigate through planets and learn about space. This project taught me about lighting, textures, and camera controls.</p>
+            </div>
+            <div class="journey-story">
+                <div class="date">2025 - Innovation Phase</div>
+                <h3>Immersive Web Experiences</h3>
+                <p>Currently, I'm developing an interactive portfolio website that uses WebGL to create a virtual tech museum, showcasing projects in an immersive 3D environment that responds to user interaction.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize particles.js background
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#e74c3c" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#27ae60",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            },
+            retina_detect: true
+        });
+        
+        // Initialize Three.js scene
+        function initThreeJS() {
+            const canvas = document.getElementById('hero-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            
+            // Create a tech-inspired abstract shape
+            const group = new THREE.Group();
+            
+            // Base platform
+            const baseGeometry = new THREE.BoxGeometry(4, 0.5, 4);
+            const baseMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0x27ae60,
+                emissive: 0x111111,
+                shininess: 100
+            });
+            const base = new THREE.Mesh(baseGeometry, baseMaterial);
+            base.position.y = -1;
+            group.add(base);
+            
+            // CPU-like structure
+            const cpuGeometry = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+            const cpuMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0xe74c3c,
+                emissive: 0x4a0a00,
+                shininess: 80
+            });
+            const cpu = new THREE.Mesh(cpuGeometry, cpuMaterial);
+            cpu.position.y = 0.25;
+            group.add(cpu);
+            
+            // Circuit lines
+            const lineMaterial = new THREE.LineBasicMaterial({ color: 0x27ae60 });
+            const lines = [];
+            
+            for (let i = 0; i < 12; i++) {
+                const points = [];
+                points.push(new THREE.Vector3(
+                    (Math.random() - 0.5) * 3,
+                    Math.random() * 2,
+                    (Math.random() - 0.5) * 3
+                ));
+                points.push(new THREE.Vector3(
+                    (Math.random() - 0.5) * 3,
+                    Math.random() * 2,
+                    (Math.random() - 0.5) * 3
+                ));
+                
+                const lineGeometry = new THREE.BufferGeometry().setFromPoints(points);
+                const line = new THREE.Line(lineGeometry, lineMaterial);
+                group.add(line);
+                lines.push(line);
+            }
+            
+            scene.add(group);
+            
+            // Add ambient light
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            
+            // Add directional light
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(5, 5, 5);
+            scene.add(directionalLight);
+            
+            // Position camera
+            camera.position.z = 8;
+            camera.position.y = 2;
+            
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                group.rotation.y += 0.005;
+                
+                // Animate lines
+                lines.forEach((line, index) => {
+                    if (Math.random() > 0.97) {
+                        const positions = line.geometry.attributes.position;
+                        positions.array[3] = (Math.random() - 0.5) * 3;
+                        positions.array[4] = Math.random() * 2;
+                        positions.array[5] = (Math.random() - 0.5) * 3;
+                        positions.needsUpdate = true;
+                    }
+                });
+                
+                renderer.render(scene, camera);
+            }
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = canvas.clientWidth / canvas.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            });
+            
+            animate();
+        }
+        
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Check for saved theme preference
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'light') {
+            document.body.classList.add('light-theme');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+            
+            if (document.body.classList.contains('light-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+        
+        // Modal functionality
+        function setupModals() {
+            // Get all modal elements
+            const modals = {
+                'web-dev': document.getElementById('web-dev-modal'),
+                'ai': document.getElementById('ai-modal'),
+                'mobile': document.getElementById('mobile-modal'),
+                'webgl': document.getElementById('webgl-modal')
+            };
+            
+            // Get all close buttons
+            const closeButtons = document.querySelectorAll('.close-modal');
+            
+            // Add event listeners to tech cards
+            document.querySelectorAll('.tech-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const modalId = this.getAttribute('data-modal');
+                    if (modals[modalId]) {
+                        modals[modalId].style.display = 'block';
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            // Add event listeners to close buttons
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                });
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                Object.values(modals).forEach(modal => {
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+        }
+        
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initThreeJS();
+            setupModals();
+            
+            // Initialize GSAP animations
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate hero content
+            gsap.from('.hero-content', {
+                duration: 1,
+                opacity: 0,
+                y: 50,
+                ease: "power3.out"
+            });
+            
+            // Animate timeline items
+            gsap.utils.toArray('.timeline-content').forEach((item, i) => {
+                gsap.from(item, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: 'top 90%',
+                    },
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8,
+                    delay: i * 0.2
+                });
+            });
+            
+            // Animate tech cards
+            gsap.utils.toArray('.tech-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 90%',
+                    },
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8,
+                    delay: i * 0.1
+                });
+            });
+            
+            // Animate social icons
+            gsap.from('.social-icon', {
+                scrollTrigger: {
+                    trigger: '.social-links',
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                y: 30,
+                duration: 0.8,
+                stagger: 0.1
+            });
+            
+            // Floating animations for social icons
+            gsap.to('.social-icon', {
+                y: 5,
+                repeat: -1,
+                yoyo: true,
+                duration: 2,
+                ease: "power1.inOut",
+                stagger: 0.1
+            });
+        });
+    </script>
+</body>
+</html>
